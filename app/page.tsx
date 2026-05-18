@@ -1,27 +1,5 @@
-type Audience = "Students" | "Alumni" | "All";
-
-type Post = {
-  id: string;
-  author: {
-    name: string;
-    handle: string;
-    role: "Student" | "Alumni" | "Faculty";
-    gradYear: number;
-    initials: string;
-  };
-  audience: Audience;
-  postedAt: string;
-  title: string;
-  body: string;
-  tags: string[];
-  image?: {
-    label: string;
-    accent: string;
-  };
-  reactions: number;
-  comments: number;
-  shares: number;
-};
+import { PostComposer } from "./components/post-composer";
+import { listPosts, type Audience, type Post } from "./lib/posts";
 
 const navLinks = [
   { label: "Feed", href: "#feed", active: true },
@@ -68,9 +46,9 @@ const highlights = [
   },
 ];
 
-const posts: Post[] = [
+const seedPosts: Post[] = [
   {
-    id: "1",
+    id: "seed-1",
     author: {
       name: "Priya Shah",
       handle: "priya.s",
@@ -92,7 +70,7 @@ const posts: Post[] = [
     shares: 3,
   },
   {
-    id: "2",
+    id: "seed-2",
     author: {
       name: "Marcus Chen",
       handle: "marcus.c",
@@ -110,7 +88,7 @@ const posts: Post[] = [
     shares: 21,
   },
   {
-    id: "3",
+    id: "seed-3",
     author: {
       name: "Jordan Rivera",
       handle: "jordan.r",
@@ -132,7 +110,7 @@ const posts: Post[] = [
     shares: 5,
   },
   {
-    id: "4",
+    id: "seed-4",
     author: {
       name: "Dr. Lena Park",
       handle: "lena.park",
@@ -343,7 +321,21 @@ function PostCard({ post }: { post: Post }) {
   );
 }
 
-export default function Home() {
+async function loadFeedPosts(): Promise<{ posts: Post[]; errored: boolean }> {
+  try {
+    const posts = await listPosts();
+    return { posts, errored: false };
+  } catch (error) {
+    console.error("Failed to load posts from Firebase", error);
+    return { posts: [], errored: true };
+  }
+}
+
+export default async function Home() {
+  const { posts: storedPosts, errored } = await loadFeedPosts();
+  const posts: Post[] =
+    storedPosts.length > 0 ? [...storedPosts, ...seedPosts] : seedPosts;
+
   return (
     <div className="min-h-screen w-full bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-zinc-200/80 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-zinc-950/80">
@@ -446,114 +438,14 @@ export default function Home() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
           <div className="space-y-6">
-            <section
-              id="composer"
-              className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900/60"
-            >
-              <div className="flex items-start gap-3">
-                <Avatar initials="You" role="Student" />
-                <div className="flex-1">
-                  <label htmlFor="new-post" className="sr-only">
-                    What&apos;s happening at Tech?
-                  </label>
-                  <textarea
-                    id="new-post"
-                    rows={3}
-                    placeholder="What's happening at Tech? Share an update, a question, or a photo from the halls…"
-                    className="w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm leading-relaxed placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-200 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-white/30 dark:focus:bg-zinc-900 dark:focus:ring-white/10"
-                  />
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                      Audience:
-                    </span>
-                    {audienceFilters.map((aud, index) => (
-                      <button
-                        key={aud}
-                        type="button"
-                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                          index === 0
-                            ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
-                            : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-white/5 dark:text-zinc-300 dark:hover:bg-white/10"
-                        }`}
-                      >
-                        {aud === "All" ? "Students & Alumni" : aud}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-3 dark:border-white/5">
-                    <div className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
-                      <button
-                        type="button"
-                        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
-                      >
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                          <circle cx="8.5" cy="8.5" r="1.5" />
-                          <polyline points="21 15 16 10 5 21" />
-                        </svg>
-                        Photo
-                      </button>
-                      <button
-                        type="button"
-                        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
-                      >
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-                          <line x1="7" y1="7" x2="7.01" y2="7" />
-                        </svg>
-                        Tag
-                      </button>
-                      <button
-                        type="button"
-                        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition hover:bg-amber-50 hover:text-amber-700 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
-                      >
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="2" y1="12" x2="22" y2="12" />
-                          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                        </svg>
-                        Club
-                      </button>
-                    </div>
-                    <button
-                      type="button"
-                      className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-50"
-                    >
-                      Post to forum
-                    </button>
-                  </div>
-                </div>
+            <PostComposer />
+            {errored ? (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                Couldn&apos;t reach Firebase, so we&apos;re showing the demo
+                feed below. Double-check your Firebase env vars and Firestore
+                rules.
               </div>
-            </section>
+            ) : null}
 
             <section id="feed" aria-labelledby="feed-heading" className="space-y-4">
               <div className="flex items-center justify-between">
