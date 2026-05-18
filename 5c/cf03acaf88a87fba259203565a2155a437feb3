@@ -1,0 +1,45 @@
+package.json
+  s_c66d0a0fd6e088::t_c13b6f8cb41f05 15-16
+  s_c66d0a0fd6e088::t_8414a494563bf2 12
+app/lib/firebase.ts
+  s_c66d0a0fd6e088::t_9015eaaa9092da 1-32
+app/actions.ts
+  s_c66d0a0fd6e088::t_84670050aede8a 1-109
+app/components/post-composer.tsx
+  s_c66d0a0fd6e088::t_6b57f108a87188 32,37,40
+  s_c66d0a0fd6e088::t_e58fa284dfc3bb 1-2,4-31,36,38-39,41-47,49-200
+  s_c66d0a0fd6e088::t_f253787b0cfad8 33-35
+  s_c66d0a0fd6e088::t_95b9c7a35a1534 3
+  s_c66d0a0fd6e088::t_1d535b5999ef09 48
+app/page.tsx
+  s_c66d0a0fd6e088::t_25e9d10614e272 49,51
+  s_c66d0a0fd6e088::t_3569f449cacf1b 1-2
+  s_c66d0a0fd6e088::t_dab5be2d2a76da 91
+  s_c66d0a0fd6e088::t_dce962a2341caa 441-446,448
+  s_c66d0a0fd6e088::t_5b7369eab049de 324-338
+  s_c66d0a0fd6e088::t_0566848d1a00d1 113
+  s_c66d0a0fd6e088::t_2fd666afaacdab 73
+app/lib/posts.ts
+  s_c66d0a0fd6e088::t_60b847fd795efd 1-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.9",
+  "base_commit_sha": "5ccf03acaf88a87fba259203565a2155a437feb3",
+  "prompts": {},
+  "humans": {
+    "h_e6d0d96fe8d12d": {
+      "author": "Sahil Mahendrakar <sahil.mahendrakar@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_c66d0a0fd6e088": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d70970f7-87ed-4a81-b42a-3d6e92c23eff",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "Sahil Mahendrakar <sahil.mahendrakar@gmail.com>"
+    }
+  }
+}
